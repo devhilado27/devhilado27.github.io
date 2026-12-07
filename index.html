@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paolo Hilado Portfolio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22phg%22%20x1%3D%2228%22%20x2%3D%2250%22%20y1%3D%220%22%20y2%3D%220%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffc93c%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffffff%22/%3E%3C/linearGradient%3E%3C/defs%3E%20%20%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2218%22%20fill%3D%22%2317131f%22/%3E%20%20%3Cg%20fill%3D%22none%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%20%20%20%3Cpath%20d%3D%22M13%2048V20h7.5a7%207%200%200%201%200%2014H13%22%20stroke%3D%22%23ffc93c%22/%3E%20%20%20%20%3Cpath%20d%3D%22M36%2020v28M50%2024v24%22%20stroke%3D%22%23ffffff%22/%3E%20%20%20%20%3Cpath%20d%3D%22M27.5%2034H50%22%20stroke%3D%22url%28%23phg%29%22/%3E%20%20%3C/g%3E%20%20%3Cpath%20d%3D%22M51%207l1.7%204%204%201.7-4%201.7-1.7%204-1.7-4-4-1.7%204-1.7z%22%20fill%3D%22%237ff0ff%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a young developer's personal site, confident and friendly
+   IDEA Sparki's portable hologram: a pyramid on a phone that lifts the work into the air
+   PICTURE a live hologram pyramid floating the developer's stack above a phone, light beams rising
+   COLOUR sunny yellow field, deep ink, Sparki grape for links, hologram cyan only inside the projection
+   TYPE Nunito 900 (Sparki's own lettering) + Inter
+   LAYOUT laptop: name and intro over the yellow field, hologram stage across the right two-fifths; phone: name, hologram, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#12101c);--ink:light-dark(#17131f,#f4f1ff);--soft:light-dark(#5b5568,#b9b2cc);--sun:light-dark(#ffc93c,#e0a91c);--sunink:#17131f;--grape:light-dark(#5b3fd6,#a996ff);--card:light-dark(#ffffff,#1c1929);--line:light-dark(#ece6d6,#2c2840);--holo:#7ff0ff;--night:#120f22}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Nunito,Inter,sans-serif;font-weight:900;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,48px)}
+.mk{position:relative;white-space:nowrap;display:inline-block}
+.mk svg{position:absolute;left:-4%;bottom:-.22em;width:108%;height:.42em;overflow:visible}
+.mk path{fill:none;stroke:var(--grape);stroke-width:6;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300}
+.mk.on path{animation:draw 1.1s .2s ease-out forwards}
+.stackband .mk path{stroke:var(--sun)}
+@keyframes draw{to{stroke-dashoffset:0}}
+a{color:var(--grape)}
+::selection{background:var(--grape);color:#fff}
+html{scrollbar-color:var(--grape) var(--bg)}
+::-webkit-scrollbar{width:12px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--grape);border-radius:8px;border:3px solid var(--bg)}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:800 16px Nunito,sans-serif;text-decoration:none;border:2px solid var(--sunink);transition:transform .2s,box-shadow .2s;cursor:pointer}
+.btn:hover{transform:translateY(-3px);box-shadow:0 5px 0 var(--sunink)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--grape);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){#intro{display:none}.mk path{stroke-dashoffset:0}*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#intro{position:fixed;inset:0;z-index:100;background:var(--night);display:grid;place-items:center;animation:curtain .7s .75s cubic-bezier(.7,0,.2,1) forwards;pointer-events:none}
+.ilogo{width:96px;height:96px;animation:ipop .7s cubic-bezier(.2,.9,.3,1.4) both}
+.il{width:100%;height:100%}
+.il g path{stroke-dasharray:80;stroke-dashoffset:80;animation:draw .6s .2s ease-out forwards}
+.il g path:nth-child(2){animation-delay:.35s}.il g path:nth-child(3){animation-delay:.5s}
+@keyframes ipop{from{transform:scale(.3) rotate(-25deg);opacity:0}}
+@keyframes curtain{to{transform:translateY(-100%)}}
+#trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
+#cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid #5b3fd6;pointer-events:none;z-index:71;opacity:0;transition:width .2s,height .2s,margin .2s,background .2s,opacity .3s}
+#cur.big{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(91,63,214,.12)}
+#up{position:fixed;right:18px;bottom:18px;z-index:55;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--sunink);color:var(--sun);box-shadow:0 10px 24px rgba(0,0,0,.25);opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s,transform .3s}
+#up.show{opacity:1;transform:none;pointer-events:auto}
+#up:hover{transform:translateY(-4px)}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--grape);z-index:60}
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--sun) 92%,transparent);backdrop-filter:blur(8px);color:var(--sunink)}
+nav .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{font:900 22px Nunito,sans-serif;color:var(--sunink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.lg{width:38px;height:38px;flex:none;transition:transform .4s cubic-bezier(.2,.9,.3,1.4)}
+.logo:hover .lg{transform:rotate(-10deg) scale(1.08)}
+nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+nav ul a{color:var(--sunink);text-decoration:none;font-weight:600;padding:10px 12px;border-radius:999px;display:block}
+nav ul a:hover{background:rgba(23,19,31,.1)}
+nav ul a.on{background:var(--sunink);color:var(--sun)}
+.dd{position:relative}
+#ddb{display:flex;align-items:center;gap:6px;font:600 16px Inter,sans-serif;color:var(--sun);background:var(--sunink);border:0;border-radius:999px;padding:10px 16px;cursor:pointer;min-height:44px}
+#ddb svg{transition:transform .3s}
+#ddb[aria-expanded=true] svg{transform:rotate(180deg)}
+.ddm{position:absolute;right:0;top:calc(100% + 10px);width:290px;background:var(--card);color:var(--ink);border-radius:20px;padding:8px;box-shadow:0 24px 50px rgba(23,19,31,.25);border:1.5px solid var(--line);opacity:0;transform:translateY(-8px) scale(.97);transform-origin:top right;pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.2,.9,.3,1.3);z-index:80}
+.ddm.open{opacity:1;transform:none;pointer-events:auto}
+.ddm::before{content:"";position:absolute;right:28px;top:-7px;width:14px;height:14px;background:var(--card);border-left:1.5px solid var(--line);border-top:1.5px solid var(--line);rotate:45deg}
+.ddi{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:14px;text-decoration:none;color:var(--ink);background:none;border:0;font:inherit;text-align:left;cursor:pointer;min-height:44px;transition:background .2s,transform .2s}
+.ddi:hover{background:color-mix(in srgb,var(--grape) 10%,transparent);transform:translateX(3px)}
+.ddi b{display:block;font:800 15px Nunito,sans-serif}
+.ddi small{display:block;color:var(--soft);font-size:13px}
+.ddi svg{flex:none}
+.ddall{justify-content:space-between;font-weight:700;color:var(--grape);border-top:1.5px dashed var(--line);border-radius:0 0 14px 14px;margin-top:4px}
+@media(max-width:600px){.ddm{position:fixed;left:12px;right:12px;width:auto;top:118px}.ddm::before{display:none}#ddb{padding:8px 10px;font-size:14px}}
+@media(max-width:600px){nav ul{margin:0;width:100%;justify-content:space-between}nav ul a{padding:8px 6px;font-size:14px}}
+</style>
+<div id="intro" aria-hidden="true"><div class="ilogo"><svg class="il" viewBox="0 0 64 64" aria-hidden="true">  <defs><linearGradient id="phg2" x1="28" x2="50" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffc93c"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>  <rect x="2" y="2" width="60" height="60" rx="18" fill="#17131f"/>  <g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">    <path d="M13 48V20h7.5a7 7 0 0 1 0 14H13" stroke="#ffc93c"/>    <path d="M36 20v28M50 24v24" stroke="#ffffff"/>    <path d="M27.5 34H50" stroke="url(#phg2)"/>  </g>  <path d="M51 7l1.7 4 4 1.7-4 1.7-1.7 4-1.7-4-4-1.7 4-1.7z" fill="#7ff0ff"/></svg></div></div>
+<div id="bar"></div>
+<canvas id="trail" aria-hidden="true"></canvas><div id="cur" aria-hidden="true"></div>
+<a id="up" href="#top" aria-label="Back to top"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg class="lg" viewBox="0 0 64 64" aria-hidden="true">  <defs><linearGradient id="phg1" x1="28" x2="50" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffc93c"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>  <rect x="2" y="2" width="60" height="60" rx="18" fill="#17131f"/>  <g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">    <path d="M13 48V20h7.5a7 7 0 0 1 0 14H13" stroke="#ffc93c"/>    <path d="M36 20v28M50 24v24" stroke="#ffffff"/>    <path d="M27.5 34H50" stroke="url(#phg1)"/>  </g>  <path d="M51 7l1.7 4 4 1.7-4 1.7-1.7 4-1.7-4-4-1.7 4-1.7z" fill="#7ff0ff"/></svg>Paolo Hilado</a>
+  <ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#stack">Stack</a></li><li><a href="#sparki">Projects</a></li><li class="dd"><button type="button" id="ddb" aria-expanded="false" aria-controls="ddm">Contact <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+    <div class="ddm" id="ddm">
+      
+      <a class="ddi" href="https://www.facebook.com/devhilado27"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1877f2"/><path d="M13.2 19v-6h2l.3-2.4h-2.3V9.2c0-.7.2-1.2 1.2-1.2h1.2V5.9a16 16 0 0 0-1.8-.1c-1.8 0-3 1.1-3 3.1v1.7H8.8V13h2v6z" fill="#fff"/></svg><span><b>Facebook</b><small>devhilado27</small></span></a>
+      <a class="ddi" href="https://www.instagram.com/guiltyaspao_/"><svg width="22" height="22" viewBox="0 0 24 24"><defs><linearGradient id="i1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".45" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#i1)"/><rect x="6.5" y="6.5" width="11" height="11" rx="3.5" stroke="#fff" stroke-width="1.8" fill="none"/><circle cx="12" cy="12" r="2.6" stroke="#fff" stroke-width="1.8" fill="none"/><circle cx="16.4" cy="7.6" r="1" fill="#fff"/></svg><span><b>Instagram</b><small>@guiltyaspao_</small></span></a>
+      <a class="ddi" href="https://x.com/Cataxtrophe27"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="var(--ink)"/><path d="M7 6.5h3l7 11h-3zM16.6 6.5 7.4 17.5" stroke="var(--bg)" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg><span><b>X</b><small>@Cataxtrophe27</small></span></a>
+      <a class="ddi ddall" href="#contact">See my hire pass <span aria-hidden="true">→</span></a>
+    </div></li></ul>
+</div></nav>
+
+<style>
+.hero{background:var(--sun);color:var(--sunink);padding-top:clamp(32px,5vw,72px);padding-bottom:0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(23,19,31,.13) 1.5px,transparent 1.5px);background-size:22px 22px;mask-image:linear-gradient(100deg,#000 0%,transparent 55%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hi{padding-bottom:clamp(40px,6vw,88px)}
+.hi>*{animation:rise .8s .9s cubic-bezier(.2,.8,.2,1) both}
+.hi>*:nth-child(2){animation-delay:.98s}.hi>*:nth-child(3){animation-delay:1.06s}.hi>*:nth-child(4){animation-delay:1.14s}.hi>*:nth-child(5){animation-delay:1.22s}.hi>*:nth-child(6){animation-delay:1.3s}
+.shapes{position:absolute;inset:0;pointer-events:none}
+.sh{position:absolute;display:block;animation:drift 9s ease-in-out infinite}
+.s1{left:44%;top:12%;width:46px;height:46px;border-radius:14px;border:4px solid var(--sunink);rotate:18deg}
+.s2{left:6%;bottom:9%;width:22px;height:22px;border-radius:50%;background:var(--grape);animation-delay:-3s}
+.s3{left:52%;bottom:16%;width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-bottom:30px solid #ff7a59;animation-delay:-5s}
+.s4{left:36%;top:6%;width:14px;height:14px;border-radius:50%;background:var(--sunink);animation-delay:-1.5s}
+.s5{right:3%;top:10%;width:70px;height:12px;border-radius:6px;background:repeating-linear-gradient(90deg,var(--sunink) 0 6px,transparent 6px 12px);animation-delay:-6s}
+@keyframes drift{50%{transform:translate(10px,-16px) rotate(20deg)}}
+@media(max-width:820px){.s1,.s3{display:none}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+.hi p.lead{font-size:clamp(17px,1.6vw,19px);max-width:34em;margin:20px 0 28px;color:#2d2638}
+.hrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.clock{display:inline-flex;align-items:center;gap:8px;margin:0;font:700 14px Inter,sans-serif;padding:6px 14px;border-radius:999px;border:1.5px dashed rgba(23,19,31,.35)}
+.hello{font:800 16px Nunito,sans-serif;margin:0;display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.65);padding:6px 14px 6px 10px;border-radius:999px}
+.wave{display:inline-block;width:12px;height:12px;border-radius:50%;background:#18a957;box-shadow:0 0 0 0 rgba(24,169,87,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 12px rgba(24,169,87,0)}100%{box-shadow:0 0 0 0 rgba(24,169,87,0)}}
+.hero h1{font-size:clamp(38px,6vw,84px);line-height:1}
+.nm{white-space:nowrap}
+@media(max-width:820px){.hero h1{font-size:clamp(34px,11vw,80px)}}
+.nm{font-style:normal;display:block}
+.wd{white-space:nowrap;font-weight:inherit}
+.nm i{display:inline-block;font-style:normal;animation:letter .7s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes letter{from{opacity:0;transform:translateY(.5em) rotate(-8deg) scale(.8)}}
+.hero h1 span{display:block;font-size:max(.5em,24px);font-weight:800;letter-spacing:0;margin-bottom:6px}
+.role{font:900 clamp(24px,3vw,34px) Nunito,sans-serif;margin-top:14px;min-height:1.2em}
+.caret{display:inline-block;width:3px;height:.9em;background:var(--sunink);margin-left:4px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.b1{background:var(--sunink);color:#fff}
+.b2{background:transparent;color:var(--sunink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chip{font:600 14px Inter,sans-serif;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.6);border:1.5px solid rgba(23,19,31,.18)}
+.stage{position:relative;height:clamp(420px,46vw,580px);border-radius:32px 32px 0 0;background:radial-gradient(90% 70% at 50% 62%,#3a2c78 0%,#1c1638 55%,var(--night) 100%);overflow:hidden;animation:rise 1s .15s cubic-bezier(.2,.8,.2,1) both}
+.glow{position:absolute;left:50%;top:58%;width:70%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,201,60,.55),rgba(255,201,60,0) 65%);animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{50%{transform:translate(-50%,-50%) scale(1.12);opacity:.7}}
+.ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1.5px dashed rgba(255,255,255,.22);transform:translate(-50%,-50%)}
+.r1{width:86%;aspect-ratio:1;animation:turn 40s linear infinite}
+.r2{width:62%;aspect-ratio:1;border-style:solid;border-color:rgba(255,201,60,.35);animation:turn 28s linear infinite reverse}
+@keyframes turn{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.me,.code,.ok,.orbit{transition:translate .25s ease-out}
+.me{position:absolute;left:50%;bottom:0;width:min(82%,430px);height:auto;transform:translateX(-50%);filter:drop-shadow(0 18px 30px rgba(0,0,0,.45));z-index:2}
+.orbit{position:absolute;left:50%;top:50%;width:86%;aspect-ratio:1;transform:translate(-50%,-50%);animation:turn 30s linear infinite;z-index:3;pointer-events:none}
+.orbit b{position:absolute;left:50%;top:50%;width:0;height:0}
+.orbit b>span{position:absolute;left:0;top:0;translate:-50% -50%;transform:rotate(calc(-1*var(--a)));display:block;animation:unturn 30s linear infinite}
+@keyframes unturn{to{rotate:-360deg}}
+.pill{display:flex;align-items:center;gap:8px;font:800 14px Nunito,sans-serif;color:var(--sunink);background:#fff;padding:7px 14px 7px 8px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.3);white-space:nowrap}
+.pill i{width:24px;height:24px;border-radius:50%;background:var(--c);display:block}
+.bubble{position:absolute;left:50%;top:30%;z-index:4;translate:40px 0;background:#fff;color:var(--sunink);font:800 15px Nunito,sans-serif;padding:10px 16px;border-radius:18px 18px 18px 4px;box-shadow:0 10px 24px rgba(0,0,0,.3);opacity:0;transform:scale(.6) rotate(-6deg);transform-origin:0 100%;transition:opacity .3s,transform .4s cubic-bezier(.2,.9,.3,1.5);white-space:nowrap}
+.bubble b{color:var(--grape)}
+.stage:hover .bubble,.bubble.on{opacity:1;transform:none}
+.code{position:absolute;left:5%;top:7%;z-index:4;background:rgba(18,15,34,.85);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 14px;font:500 13px/1.5 "JetBrains Mono",monospace;color:#e7e2f7;box-shadow:0 12px 30px rgba(0,0,0,.35);animation:bob2 6s ease-in-out infinite}
+.code em{font-style:normal;color:#ffc93c}.code u{text-decoration:none;color:#7ff0ff}
+.ok{position:absolute;right:5%;bottom:14%;z-index:4;background:#fff;color:var(--sunink);border-radius:16px;padding:10px 14px;font:800 14px Nunito,sans-serif;display:flex;gap:10px;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.35);animation:bob2 5s -2s ease-in-out infinite}
+.ok i{width:28px;height:28px;border-radius:9px;background:#18a957;display:grid;place-items:center;color:#fff;font-style:normal}
+.ok small{display:block;font:500 12px Inter,sans-serif;color:#5b5568}
+@keyframes bob2{50%{transform:translateY(-10px)}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hi{padding-bottom:8px}}
+@media(max-width:480px){.code{font-size:12px;padding:8px 10px}.ok{display:none}.pill{font-size:12px;padding:5px 10px 5px 6px}.pill i{width:18px;height:18px}}
+.ribbons{position:relative;height:clamp(120px,14vw,170px);background:var(--bg);overflow:hidden}
+.marq{position:absolute;left:-5%;width:110%;overflow:hidden;padding:14px 0}
+.m1{top:18%;background:var(--night);color:#fff;rotate:-3deg;z-index:2;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.m2{top:30%;background:var(--grape);color:#fff;rotate:2.5deg}
+.mt.rev{animation-direction:reverse;animation-duration:34s}
+.mt{display:flex;gap:40px;width:max-content;animation:slide 28s linear infinite;font:900 clamp(20px,2.4vw,28px) Nunito,sans-serif}
+.mt span{display:flex;align-items:center;gap:40px;white-space:nowrap}
+.mt span::after{content:"";width:12px;height:12px;border-radius:4px;background:var(--sun);rotate:45deg}
+@keyframes slide{to{transform:translateX(-50%)}}
+</style>
+<header class="band hero" id="top">
+  <div class="shapes" aria-hidden="true">
+    <i class="sh s1"></i><i class="sh s2"></i><i class="sh s3"></i><i class="sh s4"></i><i class="sh s5"></i>
+  </div>
+  <div class="wrap">
+  <div class="hi">
+    <div class="hrow"><p class="hello"><span class="wave"></span>Open to internships and junior roles</p><p class="clock" id="clock"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span id="clockt">Pangasinan time</span></p></div>
+    <h1><span>Hi, I'm</span><em class="nm" id="nm">Paolo F. Hilado</em></h1>
+    <div class="role" aria-live="polite"><span id="type">Programmer</span><span class="caret"></span></div>
+    <p class="lead">I build web and mobile apps, from Flutter apps people enjoy using to web systems that stay dependable. Clean code, friendly design, and features that actually ship.</p>
+    <div class="ctas"><a class="btn b1" href="#sparki">View my work</a><a class="btn b2" href="#contact">Let's talk</a></div>
+    <div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Java</span><span class="chip">PHP</span><span class="chip">Firebase</span></div>
+  </div>
+  <div class="stage">
+    <div class="glow"></div>
+    <div class="ring r1"></div><div class="ring r2"></div>
+    <div class="orbit" aria-hidden="true">
+          </div>
+    <div class="bubble" aria-hidden="true">Kumusta! <b>Let's build</b></div>
+    <img class="me" src="paolo.webp" alt="Portrait of Paolo F. Hilado in a dark suit and tie" width="720" height="720">
+    <div class="code" aria-hidden="true"><em>class</em> <u>Paolo</u> {<br>&nbsp;&nbsp;stack = [<em>'Flutter'</em>, <em>'PHP'</em>];<br>&nbsp;&nbsp;build() =&gt; <u>apps</u>;<br>}</div>
+    <div class="ok"><i>✓</i><div>Available for work<small>Pangasinan, Philippines</small></div></div>
+  </div>
+</div></header>
+<div class="ribbons" aria-hidden="true">
+  <div class="marq m1"><div class="mt"><span>Flutter</span><span>Dart</span><span>Java</span><span>PHP</span><span>Firebase</span><span>Mobile apps</span><span>Web systems</span><span>UI design</span><span>Flutter</span><span>Dart</span><span>Java</span><span>PHP</span><span>Firebase</span><span>Mobile apps</span><span>Web systems</span><span>UI design</span></div></div>
+  <div class="marq m2"><div class="mt rev"><span>Flutter</span><span>Dart</span><span>Java</span><span>PHP</span><span>Firebase</span><span>Mobile apps</span><span>Web systems</span><span>UI design</span><span>Flutter</span><span>Dart</span><span>Java</span><span>PHP</span><span>Firebase</span><span>Mobile apps</span><span>Web systems</span><span>UI design</span></div></div>
+</div>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.about p{font-size:17px;color:var(--soft);margin:0 0 16px;max-width:62ch}
+.about p b{color:var(--ink)}
+.board{position:relative;height:280px;margin-top:28px;border-radius:24px;border:2px dashed var(--line);background:radial-gradient(var(--line) 1.2px,transparent 1.2px) 0 0/18px 18px;touch-action:none}
+.stk{position:absolute;left:var(--x);top:var(--y);rotate:var(--r);background:var(--b);color:#17131f;font:900 16px/1.1 Nunito,sans-serif;padding:12px 16px;border-radius:14px;border:3px solid #fff;box-shadow:0 6px 0 rgba(23,19,31,.15),0 10px 20px rgba(23,19,31,.15);cursor:grab;user-select:none;transition:scale .2s,box-shadow .2s;white-space:nowrap;touch-action:none}
+.stk.round{border-radius:50%;width:92px;height:92px;display:grid;place-items:center;text-align:center;padding:0}
+.stk.drag{cursor:grabbing;scale:1.1;box-shadow:0 16px 0 rgba(23,19,31,.08),0 24px 40px rgba(23,19,31,.25);z-index:5}
+.hint{position:absolute;left:16px;bottom:10px;margin:0!important;font-size:13px!important}
+@media(max-width:760px){.board{height:250px}}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.fact{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px}
+.fact strong{display:block;font:900 32px Nunito,sans-serif;color:var(--ink)}
+.fact span{font-size:14px;color:var(--soft)}
+.pop{animation:pop .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pop{from{transform:translateY(22px);opacity:.25}to{transform:none;opacity:1}}
+</style>
+<section class="band about" id="about"><div class="wrap">
+  <div class="rv"><h2>Hi, I turn class ideas into apps that <span class="mk">ship.</span></h2>
+    <div class="board" id="board" aria-label="Sticker board">
+      <span class="stk" style="--x:4%;--y:10%;--r:-8deg;--b:#ffc93c">Bug squasher</span>
+      <span class="stk" style="--x:46%;--y:4%;--r:6deg;--b:#4fc3f7">Pixel perfect</span>
+      <span class="stk round" style="--x:70%;--y:46%;--r:12deg;--b:#ff7a59">Made in<br>PH</span>
+      <span class="stk" style="--x:10%;--y:52%;--r:4deg;--b:#2bb5a5">Coffee + code</span>
+      <span class="stk" style="--x:38%;--y:70%;--r:-5deg;--b:#8b93ff">Ships on time</span>
+      <p class="hint">Psst, the stickers move. Drag them around.</p>
+    </div>
+  </div>
+  <div class="rv">
+    <p>I'm an IT student at <b>Urdaneta City University</b> in Pangasinan and a developer on team <b>InnovaTech</b>. I work across the stack: Flutter and Dart for mobile, PHP for web systems, and Java for the object-oriented groundwork that ties it all together.</p>
+    <p>For our capstone our team built Sparki for Manaoag Central School SPED Center, from interviews with teachers and a client letter, through Extreme Programming releases, to a working app with real payments, cloud data and a hologram mode.</p>
+    <div class="facts">
+      <div class="fact"><strong data-count="3">3</strong><span>subjects in Sparki: English, Math, Science</span></div>
+      <div class="fact"><strong data-count="6">6</strong><span>grade levels covered, Grade 1 to 6</span></div>
+      <div class="fact"><strong data-count="15">15</strong><span>app features designed and built</span></div>
+      <div class="fact"><strong data-count="4">4</strong><span>XP releases from first plan to final defense</span></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.svc h2{margin-bottom:10px}
+.svc .sub{color:var(--soft);font-size:17px;max-width:60ch;margin:0 0 32px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sv{position:relative;overflow:hidden;border-radius:26px;padding:28px;background:var(--card);border:1.5px solid var(--line);transition:transform .3s,box-shadow .3s}
+.sv:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(23,19,31,.12)}
+.sv::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--c);opacity:.16;transition:transform .5s}
+.sv:hover::after{transform:scale(2.6)}
+.sv .art{height:120px;margin-bottom:18px;position:relative;z-index:1}
+.sv h3{font-size:24px;margin-bottom:8px;position:relative;z-index:1}
+.sv p{margin:0 0 14px;color:var(--soft);position:relative;z-index:1}
+.sv ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;position:relative;z-index:1}
+.sv li{display:flex;gap:8px;align-items:center;font-size:15px}
+.sv li::before{content:"";width:8px;height:8px;border-radius:3px;background:var(--c);rotate:45deg;flex:none}
+.bob{animation:bob3 4s ease-in-out infinite}
+@keyframes bob3{50%{transform:translateY(-6px)}}
+@media(max-width:900px){.g3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band svc" id="services"><div class="wrap">
+  <h2 class="rv">What I <span class="mk">do</span></h2>
+  <p class="sub rv">From the first sketch to a working app in people's hands.</p>
+  <div class="g3">
+    <article class="sv rv" style="--c:#4fc3f7">
+      <svg class="art" viewBox="0 0 200 120" aria-hidden="true"><rect x="70" y="6" width="60" height="110" rx="12" fill="#17131f"/><rect x="75" y="14" width="50" height="94" rx="8" fill="#e8f7ff"/><rect x="80" y="20" width="40" height="16" rx="5" fill="#4fc3f7"/><g class="bob"><rect x="80" y="42" width="18" height="18" rx="5" fill="#ffc93c"/><rect x="102" y="42" width="18" height="18" rx="5" fill="#2bb5a5"/></g><rect x="80" y="66" width="40" height="8" rx="4" fill="#c9e9f7"/><rect x="80" y="80" width="28" height="8" rx="4" fill="#c9e9f7"/><circle class="bob" cx="150" cy="30" r="9" fill="#ffc93c"/><circle cx="46" cy="88" r="6" fill="#4fc3f7"/></svg>
+      <h3>Mobile apps</h3><p>Android apps in Flutter and Dart that feel smooth and friendly.</p>
+      <ul><li>Custom UI and animations</li><li>Firebase sign-in and data</li><li>Notifications and offline-ready screens</li></ul>
+    </article>
+    <article class="sv rv" style="--c:#8b93ff">
+      <svg class="art" viewBox="0 0 200 120" aria-hidden="true"><rect x="30" y="10" width="140" height="92" rx="10" fill="#17131f"/><rect x="36" y="24" width="128" height="72" rx="5" fill="#f1f0ff"/><circle cx="42" cy="17" r="3" fill="#ff7a59"/><circle cx="52" cy="17" r="3" fill="#ffc93c"/><circle cx="62" cy="17" r="3" fill="#2bb5a5"/><rect x="44" y="32" width="50" height="10" rx="4" fill="#8b93ff"/><rect x="44" y="48" width="112" height="7" rx="3" fill="#dcdcf7"/><rect x="44" y="60" width="90" height="7" rx="3" fill="#dcdcf7"/><g class="bob"><rect x="44" y="74" width="36" height="14" rx="7" fill="#5b3fd6"/></g><rect x="80" y="104" width="40" height="8" rx="3" fill="#17131f"/></svg>
+      <h3>Web systems</h3><p>PHP and MySQL systems that handle real records, users and logins.</p>
+      <ul><li>Login and user roles</li><li>CRUD and reports</li><li>Clean, responsive pages</li></ul>
+    </article>
+    <article class="sv rv" style="--c:#ffc93c">
+      <svg class="art" viewBox="0 0 200 120" aria-hidden="true"><rect x="40" y="14" width="120" height="90" rx="14" fill="#fff4d1" stroke="#17131f" stroke-width="3"/><circle cx="72" cy="48" r="16" fill="#ff7a59"/><rect x="98" y="34" width="44" height="10" rx="5" fill="#17131f"/><rect x="98" y="50" width="32" height="8" rx="4" fill="#d8c48a"/><g class="bob"><path d="M58 92 C 80 70, 110 96, 140 76" stroke="#5b3fd6" stroke-width="5" fill="none" stroke-linecap="round"/></g><path d="M150 18 l8 8 -26 26 -10 2 2 -10z" fill="#17131f"/></svg>
+      <h3>UI that feels fun</h3><p>Playful, clear designs that kids, teachers and clients enjoy using.</p>
+      <ul><li>Friendly color and type</li><li>Guided tours and feedback</li><li>Tested with real users</li></ul>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.stackband{background:var(--night);color:#f4f1ff;position:relative;overflow:hidden}
+.stackband::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,30%),rgba(255,201,60,.16),transparent 60%);pointer-events:none}
+.stackband .wrap{position:relative}
+.stackband h2{color:#fff}
+.stackband .sub{color:#b9b2cc;max-width:60ch;margin:14px 0 36px;font-size:17px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tech{position:relative;border-radius:22px;padding:24px;background:#1d1936;border:1.5px solid #2f2a52;transition:transform .25s,border-color .25s;transform-style:preserve-3d}
+.tech:hover{border-color:var(--c)}
+.tech .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,transparent);margin-bottom:18px}
+.tech h3{font-size:26px;color:#fff;margin-bottom:8px}
+.tech p{margin:0 0 14px;color:#c9c2dd;font-size:15px}
+.tech ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.tech li{font-size:13px;padding:4px 10px;border-radius:999px;background:#2a2547;color:#e7e2f7}
+.also{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;align-items:center;color:#b9b2cc}
+.also span{font:600 14px Inter,sans-serif;padding:8px 14px;border-radius:12px;border:1.5px dashed #3c3663;color:#e7e2f7}
+@media(max-width:1000px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid4{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band stackband" id="stack"><div class="wrap">
+  <h2 class="rv">My tech <span class="mk">stack</span></h2>
+  <p class="sub rv">Two worlds, one developer: mobile apps that feel playful, and web systems that stay dependable.</p>
+  <div class="grid4">
+    <article class="tech rv" style="--c:#4fc3f7">
+      <div class="ic"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M14 2 4 12l3 3L20 2z" fill="#4fc3f7"/><path d="M14 11 9 16l5 5h6l-5-5 5-5z" fill="#0f7fc0"/></svg></div>
+      <h3>Flutter</h3><p>Cross-platform mobile apps with custom themes, animations and Firebase back ends.</p>
+      <ul><li>Mobile</li><li>UI and animation</li><li>Firebase</li></ul>
+    </article>
+    <article class="tech rv" style="--c:#2bb5a5">
+      <div class="ic"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M5 5h10l4 4v10H9l-4-4z" fill="#2bb5a5"/><path d="M5 5l4 4h10" stroke="#0b6f66" stroke-width="2" fill="none"/></svg></div>
+      <h3>Dart</h3><p>Clean, typed app logic: streams, services, state and async calls to cloud APIs.</p>
+      <ul><li>Streams</li><li>Async</li><li>Services</li></ul>
+    </article>
+    <article class="tech rv" style="--c:#f0883e">
+      <div class="ic"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M5 13h12v3a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z" fill="#f0883e"/><path d="M17 14h1.5a2 2 0 0 1 0 4H17" stroke="#f0883e" stroke-width="2" fill="none"/><path d="M10 3c-2 2 2 3 0 6M13 4c-1.5 1.5 1.5 2.5 0 5" stroke="#ffd2ad" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div>
+      <h3>Java</h3><p>Object-oriented programming, data structures and desktop or Android fundamentals.</p>
+      <ul><li>OOP</li><li>Data structures</li><li>Android</li></ul>
+    </article>
+    <article class="tech rv" style="--c:#8b93ff">
+      <div class="ic"><svg width="30" height="30" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="6" fill="#8b93ff"/><text x="12" y="14.6" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="7" fill="#120f22">php</text></svg></div>
+      <h3>PHP</h3><p>Web systems with forms, logins, CRUD and MySQL databases, served on the web.</p>
+      <ul><li>Web apps</li><li>MySQL</li><li>CRUD</li></ul>
+    </article>
+  </div>
+  <div class="also rv">Also worked with <span>Firebase</span><span>Cloud Firestore</span><span>Vercel</span><span>Git and GitHub</span><span>HTML and CSS</span><span>Xendit</span><span>Figma</span><span>Canva</span><span>UI/UX Design</span></div>
+</div></section>
+
+<style>
+.termband{background:var(--bg)}
+.termband .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.termband .lead{color:var(--soft);font-size:17px;margin:14px 0 20px}
+.cmds{display:flex;flex-wrap:wrap;gap:8px}
+.cmds button{font:500 14px "JetBrains Mono",monospace;padding:10px 14px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:transform .2s,border-color .2s}
+.cmds button:hover{transform:translateY(-2px);border-color:var(--grape)}
+.term{border-radius:20px;background:#120f22;color:#e7e2f7;box-shadow:0 30px 60px rgba(23,19,31,.3);overflow:hidden;border:1.5px solid #2f2a52;rotate:-1deg;transition:rotate .4s}
+.term:hover{rotate:0deg}
+.tbar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#1d1936;font:500 13px "JetBrains Mono",monospace;color:#9d95bb}
+.tbar i{width:12px;height:12px;border-radius:50%;display:block}
+.tbar span{margin-left:8px}
+.tout{height:320px;overflow-y:auto;padding:16px 18px;font:500 14px/1.65 "JetBrains Mono",monospace;overflow-wrap:anywhere}
+.tout .pr{color:#ffc93c}.tout .t-ok{color:#7ff0ff}.tout .dim{color:#9d95bb}.tout .pk{color:#ff7aa8}
+.tout a{color:#7ff0ff}
+.tin{display:flex;align-items:center;gap:8px;padding:12px 18px;border-top:1px solid #2f2a52;font:500 14px "JetBrains Mono",monospace}
+.tin label{color:#ffc93c;white-space:nowrap}
+.tin input{flex:1;background:transparent;border:0;color:#fff;font:500 16px "JetBrains Mono",monospace;outline:none;padding:6px 0;caret-color:#ffc93c}
+@media(max-width:860px){.termband .wrap{grid-template-columns:minmax(0,1fr)}.term{rotate:0deg}.tout{height:280px}}
+</style>
+<section class="band termband" id="terminal"><div class="wrap">
+  <div>
+    <h2 class="rv">Talk to my <span class="mk">terminal</span></h2>
+    <p class="lead rv">A tiny command line about me. Type a command, or tap one below.</p>
+    <div class="cmds rv">
+      <button type="button" data-c="whoami">whoami</button><button type="button" data-c="skills">skills</button><button type="button" data-c="projects">projects</button><button type="button" data-c="motto">motto</button><button type="button" data-c="contact">contact</button><button type="button" data-c="sudo hire paolo">sudo hire paolo</button>
+    </div>
+  </div>
+  <div class="term rv">
+    <div class="tbar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>paolo@portfolio: ~</span></div>
+    <div class="tout" id="tout" aria-live="polite"><div class="dim">Welcome! Type <span class="pr">help</span> to see what I can do.</div></div>
+    <form class="tin" id="tform" autocomplete="off"><label for="tcmd">paolo@portfolio:~$</label><input id="tcmd" spellcheck="false" autocapitalize="off" aria-label="Terminal command"></form>
+  </div>
+</div></section>
+
+<style>
+.sparki .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.badge{display:inline-flex;gap:8px;align-items:center;font:800 15px Nunito,sans-serif;background:var(--sun);color:var(--sunink);padding:6px 14px;border-radius:999px;margin-bottom:16px}
+.sparki .lead{font-size:18px;color:var(--soft);margin:16px 0 22px}
+.feat{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
+.feat li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
+.feat i{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--grape) 14%,transparent);color:var(--grape);font-style:normal;font-weight:900;font-family:Nunito,sans-serif}
+.feat b{display:block}
+.feat span{color:var(--soft);font-size:15px}
+.built{display:flex;flex-wrap:wrap;gap:8px}
+.built span{font:600 13px Inter,sans-serif;padding:6px 12px;border-radius:10px;background:var(--card);border:1.5px solid var(--line)}
+.dev{position:relative;display:grid;place-items:center;padding:24px 0}
+.blob{position:absolute;width:86%;aspect-ratio:1;border-radius:46% 54% 50% 50%;background:var(--sun);animation:morph 9s ease-in-out infinite}
+@keyframes morph{50%{border-radius:56% 44% 42% 58%;transform:rotate(8deg)}}
+.mock{position:relative;width:min(300px,78vw);aspect-ratio:9/18.5;border-radius:42px;background:#17131f;padding:12px;box-shadow:0 24px 50px rgba(23,19,31,.35);animation:tilt 6s ease-in-out infinite}
+@keyframes tilt{50%{transform:rotate(-3deg) translateY(-8px)}}
+.scr{height:100%;border-radius:32px;background:#f6f2ff;overflow:hidden;display:flex;flex-direction:column;font-family:Nunito,sans-serif;color:#2a2148}
+.sb{display:flex;justify-content:space-between;padding:10px 20px 4px;font:800 12px Inter,sans-serif}
+.top{padding:8px 18px 14px;background:#6c4cf1;color:#fff;border-radius:0 0 24px 24px}
+.top small{font-weight:700;opacity:.85}
+.top h4{margin:2px 0 10px;font-size:21px;font-weight:900}
+.xp{height:12px;border-radius:999px;background:rgba(255,255,255,.25);overflow:hidden}
+.xp div{height:100%;width:68%;background:#ffc93c;border-radius:999px;animation:fill 2.4s ease-out both}
+@keyframes fill{from{width:8%}}
+.subs{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px}
+.sub2{border-radius:18px;padding:12px;color:#fff;font-weight:900;font-size:15px;min-height:84px;display:flex;flex-direction:column;justify-content:space-between}
+.sub2 small{font-weight:700;font-size:12px;opacity:.9}
+.task{margin:0 14px;background:#fff;border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;box-shadow:0 2px 0 #e4dcff}
+.star{width:34px;height:34px;flex:none}
+.htog{position:absolute;top:0;right:0;z-index:3;display:flex;align-items:center;gap:10px;font:800 14px Nunito,sans-serif;padding:8px 14px 8px 8px;min-height:44px;border-radius:999px;border:2px solid var(--sunink);background:var(--card);color:var(--ink);cursor:pointer}
+.htog .tk{width:38px;height:22px;border-radius:999px;background:var(--line);position:relative;transition:background .3s}
+.htog .tk::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .3s}
+.htog[aria-pressed=true] .tk{background:#7ff0ff}.htog[aria-pressed=true] .tk::after{transform:translateX(16px)}
+.mock{transform-style:preserve-3d}
+.scr,.hscr{transition:opacity .5s,transform .6s}
+.hscr{position:absolute;inset:12px;border-radius:32px;background:radial-gradient(circle at 50% 60%,#2a2150,#05040c 70%);opacity:0;transform:scale(.92);display:grid;place-items:center;overflow:hidden;pointer-events:none}
+.mock.holo-on .scr{opacity:0;transform:scale(.92)}
+.mock.holo-on .hscr{opacity:1;transform:none}
+.hpyr{position:absolute;left:50%;top:58%;width:150px;height:130px;translate:-50% -50%;perspective:700px}
+.hrot{position:absolute;inset:0;transform-style:preserve-3d;animation:spin 10s linear infinite}
+.hrot b{position:absolute;left:5px;bottom:0;width:140px;height:130px;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(rgba(127,240,255,.05),rgba(127,240,255,.25));border-bottom:2px solid #7ff0ff;transform-origin:50% 100%}
+.hrot b:nth-child(1){transform:translateZ(70px) rotateX(28deg)}.hrot b:nth-child(2){transform:rotateY(90deg) translateZ(70px) rotateX(28deg)}.hrot b:nth-child(3){transform:rotateY(180deg) translateZ(70px) rotateX(28deg)}.hrot b:nth-child(4){transform:rotateY(270deg) translateZ(70px) rotateX(28deg)}
+.hmodel{position:absolute;left:50%;top:34%;translate:-50% -50%;perspective:500px;animation:bob 3s ease-in-out infinite}
+.cube{width:60px;height:60px;position:relative;transform-style:preserve-3d;animation:cspin 6s linear infinite}
+.cube i{position:absolute;inset:0;border:2px solid #7ff0ff;background:rgba(127,240,255,.12);box-shadow:0 0 18px rgba(127,240,255,.5) inset}
+.cube i:nth-child(1){transform:translateZ(30px)}.cube i:nth-child(2){transform:rotateY(180deg) translateZ(30px)}.cube i:nth-child(3){transform:rotateY(90deg) translateZ(30px)}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(30px)}.cube i:nth-child(5){transform:rotateX(90deg) translateZ(30px)}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(30px)}
+@keyframes cspin{to{transform:rotateX(360deg) rotateY(720deg)}}
+.hscr p{position:absolute;bottom:22px;margin:0;font:700 13px "JetBrains Mono",monospace;color:#7ff0ff}
+.dev{position:relative}
+.holo{margin:12px 14px 0;border-radius:16px;padding:10px 12px;background:#120f22;color:#7ff0ff;font-weight:800;font-size:13px;display:flex;align-items:center;gap:8px}
+.holo i{width:10px;height:10px;border-radius:50%;background:#7ff0ff;box-shadow:0 0 10px #7ff0ff;animation:ping2 1.6s infinite}
+@keyframes ping2{50%{opacity:.3}}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.sparki .wrap{grid-template-columns:minmax(0,1fr)}.dev{order:-1}}
+</style>
+<section class="band sparki" id="sparki"><div class="wrap">
+  <div class="dev">
+    <div class="blob"></div>
+    <button type="button" class="htog" id="htog" aria-pressed="false"><span class="tk"></span><span id="htogt">Try hologram mode</span></button>
+    <div class="mock" id="mock" aria-label="Illustration of the Sparki home screen">
+      <div class="scr">
+        <div class="sb"><span>9:41</span><span>Sparki</span></div>
+        <div class="top"><small>Good morning, learner!</small><h4>Ready to learn?</h4><div class="xp"><div></div></div></div>
+        <div class="subs">
+          <div class="sub2" style="background:#ff7a59">English<small>Grade 1 to 6</small></div>
+          <div class="sub2" style="background:#2bb5a5">Math<small>Grade 1 to 6</small></div>
+          <div class="sub2" style="background:#4a8cff">Science<small>Grade 1 to 6</small></div>
+          <div class="sub2" style="background:#ffc93c;color:#2a2148">Challenge<small>Earn stars</small></div>
+        </div>
+        <div class="task"><svg class="star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.8.7-5.1 4.6 1.5 6.7L12 16.8 5.9 20.2l1.5-6.7L2.3 8.9l6.8-.7z" fill="#ffc93c" stroke="#e2a400" stroke-width="1"/></svg>Daily task: finish 1 quiz</div>
+        <div class="holo"><i></i>Hologram broadcast on</div>
+      </div>
+      <div class="hscr" aria-hidden="true">
+        <div class="hpyr"><div class="hrot"><b></b><b></b><b></b><b></b></div></div>
+        <div class="hmodel"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <p>Display Mode · 4 views</p>
+      </div>
+    </div>
+  </div>
+  <div>
+    <span class="badge">Capstone project</span>
+    <h2>Sparki: lessons that float off the screen</h2>
+    <p class="lead">A mobile-based educational app with portable hologram visualization for interactive learning, built for Grade 1 to 6 learners at Manaoag Central School SPED Center.</p>
+    <ul class="feat">
+      <li><i>1</i><div><b>Lessons and assessments</b><span>English, Math and Science lessons with pre- and post-assessments that track each learner's progress.</span></div></li>
+      <li><i>2</i><div><b>Portable 3D hologram</b><span>One phone controls the lesson; a second phone, paired by QR code, shows four views under a clear pyramid to form a floating 3D model.</span></div></li>
+      <li><i>3</i><div><b>Narration and play</b><span>Read-aloud narration, daily tasks, login rewards, a leaderboard and the Sparki Challenge keep kids coming back.</span></div></li>
+      <li><i>4</i><div><b>Real back end</b><span>Firebase sign-in and real-time sync, Premium payments through Xendit, emails and invoices from a Vercel serverless server.</span></div></li>
+    </ul>
+    <div class="built"><span>Flutter</span><span>Dart</span><span>Firebase Auth</span><span>Cloud Firestore</span><span>Cloud Messaging</span><span>Vercel</span><span>Xendit</span><span>Cloudinary</span></div>
+  </div>
+</div></section>
+
+<style>
+.flowband{background:var(--card);border-block:1.5px solid var(--line)}
+.flowband h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:28px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.step{position:relative;padding:0 18px 0 0}
+.step .n{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font:900 22px Nunito,sans-serif;background:var(--sun);color:var(--sunink);position:relative;z-index:1}
+.step::before{content:"";position:absolute;left:56px;right:0;top:27px;height:3px;background:repeating-linear-gradient(90deg,var(--grape) 0 10px,transparent 10px 18px);background-size:36px 3px;animation:dash 1.2s linear infinite}
+.step:last-child::before{display:none}
+@keyframes dash{to{background-position:36px 0}}
+.step h3{font-size:20px;margin:16px 0 6px}
+.step p{margin:0;color:var(--soft);font-size:15px;padding-right:8px}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr);gap:22px}.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 16px}.step h3{margin-top:4px}.step p{grid-column:2}.step::before{display:none}}
+</style>
+<section class="band flowband"><div class="wrap">
+  <h2 class="rv">How we built it, release by release</h2>
+  <div class="flow">
+    <div class="step rv"><div class="n">R1</div><div><h3>Plan with the client</h3><p>Interviews, a survey and user stories with the SPED Center teachers.</p></div></div>
+    <div class="step rv"><div class="n">R2</div><div><h3>Core app</h3><p>Sign-in, lessons, subjects and pre- and post-assessments in Flutter.</p></div></div>
+    <div class="step rv"><div class="n">R3</div><div><h3>Hologram mode</h3><p>QR pairing and Firestore sync between controller and display phones.</p></div></div>
+    <div class="step rv"><div class="n">R4</div><div><h3>Polish and test</h3><p>Kid-friendly theme, payments, acceptability testing and final defense.</p></div></div>
+  </div>
+</div></section>
+
+<style>
+.quote{background:var(--sun);color:var(--sunink);position:relative;overflow:hidden;text-align:left}
+.quote .wrap{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+.qm{font:900 clamp(120px,16vw,220px)/.7 Nunito,sans-serif;color:var(--sunink);opacity:.9;animation:bob2 5s ease-in-out infinite}
+.quote blockquote{margin:0}
+.quote p{font:900 clamp(40px,7vw,92px)/1 Nunito,sans-serif;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.quote p>span{display:inline-block;animation:wordup .9s cubic-bezier(.2,.8,.2,1) both}
+.cell{position:relative;display:inline-block;overflow:hidden;height:1.08em;vertical-align:bottom}
+.sz{visibility:hidden;display:inline-block;line-height:1.08}
+.reel{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;align-items:center;will-change:transform}
+.reel b{display:block;height:1.08em;line-height:1.08;font-weight:inherit}
+.reel b.x7{color:#ff5a5a}
+.quote p span.hl{display:inline-block;background:var(--sunink);color:var(--sun);padding:0 .14em;border-radius:.12em}
+@keyframes wordup{from{opacity:0;transform:translateY(.4em) rotate(4deg)}}
+.quote cite{display:flex;align-items:center;gap:12px;margin-top:26px;font:800 18px Nunito,sans-serif;font-style:normal}
+.quote cite::before{content:"";width:40px;height:3px;background:var(--sunink);border-radius:2px}
+.arrow{position:absolute;right:0;bottom:calc(-1 * clamp(28px,4vw,64px));width:clamp(110px,13vw,170px);opacity:.18}
+@media(max-width:900px){.arrow{display:none}}
+.arrow path{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 2.2s .4s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+</style>
+<section class="band quote" aria-label="Motto"><div class="wrap">
+  <div class="qm" aria-hidden="true">&ldquo;</div>
+  <blockquote>
+    <p id="qt"><span>Go</span> <span>beyond</span> <span>your</span> <span class="hl" id="slot" aria-label="limits.">limits.</span></p>
+    <cite>Paolo F. Hilado, my motto as a developer</cite>
+  </blockquote>
+  <svg class="arrow" viewBox="0 0 200 200" aria-hidden="true"><path d="M20 180 C 60 120, 90 140, 120 90 S 160 40, 180 20 M150 22 L180 20 L176 50" fill="none" stroke="#17131f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div></section>
+
+<style>
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.contact{overflow:hidden}
+.contact .lead{font-size:18px;color:var(--soft);margin:16px 0 24px}
+.links{display:grid;gap:10px}
+.lk{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s}
+.lk:hover{transform:translateX(6px);border-color:var(--grape)}
+.lk b{display:block;font-family:Nunito,sans-serif;font-weight:900}
+.lk span{color:var(--soft);font-size:14px;overflow-wrap:anywhere}
+.lk svg{flex:none}
+.note{font-size:13px;color:var(--soft);margin-top:12px}
+@media(max-width:820px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+.ctas2{display:flex;flex-wrap:wrap;gap:12px}
+.cbtn{background:var(--sunink);color:#fff}
+.cbtn.done{background:#18a957;border-color:#18a957}
+.b2c{background:transparent;color:var(--ink);border-color:var(--ink)}
+.mail{margin:14px 0 0;color:var(--soft);font-size:15px}
+.lany{position:relative;display:grid;justify-items:center;padding-top:150px;transform-origin:50% 0;animation:swing 4.5s ease-in-out infinite}
+@keyframes swing{0%,100%{rotate:-3deg}50%{rotate:3deg}}
+.strap{position:absolute;top:-40px;left:50%;width:120px;height:196px;translate:-50% 0}
+.clip{position:absolute;top:146px;left:50%;translate:-50% 0;width:44px;height:20px;border-radius:6px;background:linear-gradient(#d9d4e6,#9d95bb);box-shadow:inset 0 -3px 0 rgba(0,0,0,.2);z-index:2}
+.pass{position:relative;width:min(330px,88vw);border-radius:24px;background:var(--card);border:1.5px solid var(--line);box-shadow:0 30px 60px rgba(23,19,31,.22);overflow:hidden;transition:transform .2s ease-out;transform-style:preserve-3d}
+.pass::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);background-size:250% 100%;background-position:var(--gx,100%) 0;pointer-events:none;mix-blend-mode:soft-light}
+.phead{display:flex;align-items:center;gap:10px;padding:16px 18px;background:var(--sun);color:var(--sunink);font:900 16px Nunito,sans-serif;letter-spacing:.04em}
+.phead i{margin-left:auto;font-style:normal;font-weight:800;opacity:.7}
+.plg{width:34px;height:34px}
+.pbody{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;padding:20px 18px 12px}
+.pbody img{width:96px;height:96px;border-radius:22px;object-fit:cover;object-position:50% 20%;background:radial-gradient(circle at 50% 70%,#3a2c78,#120f22);border:3px solid var(--sun)}
+.pbody h3{font-size:24px;margin-bottom:6px}
+.pbody p{margin:0;color:var(--soft);font-size:14px;line-height:1.45}
+.pmail{display:flex;align-items:center;gap:10px;margin:4px 18px 10px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1.5px dashed var(--line);color:var(--ink);font:600 15px Inter,sans-serif;text-decoration:none;overflow-wrap:anywhere;transition:border-color .2s}
+.pmail:hover{border-color:var(--grape)}
+.pmail svg{flex:none}
+.plinks{display:flex;gap:10px;padding:8px 18px 18px}
+.plinks a{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;border:1.5px solid var(--line);background:var(--bg);transition:transform .2s,border-color .2s}
+.plinks a:hover{transform:translateY(-4px) rotate(-6deg);border-color:var(--grape)}
+.pfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;background:var(--night);color:#cfc8ea;font-size:12px;text-align:right}
+.pfoot b{color:var(--sun);font-family:Nunito,sans-serif;letter-spacing:.06em}
+@media(max-width:600px){.lany{padding-top:130px;margin-top:8px}.strap{top:0}.clip{top:126px}.pbody{grid-template-columns:76px minmax(0,1fr);gap:12px}.pbody img{width:76px;height:76px}.pbody h3{font-size:20px}}
+#ddb.on{box-shadow:0 0 0 3px #fff inset}
+.bars{width:120px;height:34px;background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 4px,#fff 4px 7px,transparent 7px 9px,#fff 9px 10px,transparent 10px 13px)}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2 class="rv">Let's build something <span class="mk">fun</span> and useful.</h2>
+    <p class="lead">I'm looking for internship and junior developer roles in web and mobile development. Grab my hire pass, or copy my email in one tap.</p>
+    <div class="ctas2">
+      <button type="button" class="btn cbtn" id="copy"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3" fill="var(--sun)"/><path d="M3 7l9 6 9-6" stroke="#17131f" stroke-width="1.8" fill="none"/></svg><span id="copyt">Copy my email</span></button>
+      <a class="btn b2c" href="mailto:dev.hilado27@gmail.com">Write an email</a>
+    </div>
+    <p class="mail">dev.hilado27@gmail.com</p>
+  </div>
+  <div class="lany" id="lany">
+    <svg class="strap" viewBox="0 0 120 200" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0 L52 196 M100 0 L68 196" stroke="#5b3fd6" stroke-width="14"/><path d="M20 0 L52 196 M100 0 L68 196" stroke="#ffc93c" stroke-width="3" stroke-dasharray="6 8"/></svg>
+    <div class="clip" aria-hidden="true"></div>
+    <article class="pass" id="pass">
+      <div class="phead"><svg class="plg" viewBox="0 0 64 64" aria-hidden="true">  <defs><linearGradient id="phg9" x1="28" x2="50" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffc93c"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>  <rect x="2" y="2" width="60" height="60" rx="18" fill="#17131f"/>  <g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">    <path d="M13 48V20h7.5a7 7 0 0 1 0 14H13" stroke="#ffc93c"/>    <path d="M36 20v28M50 24v24" stroke="#ffffff"/>    <path d="M27.5 34H50" stroke="url(#phg9)"/>  </g>  <path d="M51 7l1.7 4 4 1.7-4 1.7-1.7 4-1.7-4-4-1.7 4-1.7z" fill="#7ff0ff"/></svg><span>HIRE PASS</span><i>2026</i></div>
+      <div class="pbody">
+        <img src="paolo.webp" alt="" width="96" height="96">
+        <div><h3>Paolo F. Hilado</h3><p>Programmer · Designer<br>Mobile &amp; Web Developer</p></div>
+      </div>
+      <a class="pmail" href="mailto:dev.hilado27@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3" fill="#ffc93c"/><path d="M3 7l9 6 9-6" stroke="#17131f" stroke-width="1.8" fill="none"/></svg>dev.hilado27@gmail.com</a>
+      <div class="plinks">
+        <a href="https://www.facebook.com/devhilado27" aria-label="Facebook"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1877f2"/><path d="M13.2 19v-6h2l.3-2.4h-2.3V9.2c0-.7.2-1.2 1.2-1.2h1.2V5.9a16 16 0 0 0-1.8-.1c-1.8 0-3 1.1-3 3.1v1.7H8.8V13h2v6z" fill="#fff"/></svg></a>
+        <a href="https://www.instagram.com/guiltyaspao_/" aria-label="Instagram"><svg width="22" height="22" viewBox="0 0 24 24"><defs><linearGradient id="i2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".45" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#i2)"/><rect x="6.5" y="6.5" width="11" height="11" rx="3.5" stroke="#fff" stroke-width="1.8" fill="none"/><circle cx="12" cy="12" r="2.6" stroke="#fff" stroke-width="1.8" fill="none"/><circle cx="16.4" cy="7.6" r="1" fill="#fff"/></svg></a>
+        <a href="https://x.com/Cataxtrophe27" aria-label="X"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="var(--ink)"/><path d="M7 6.5h3l7 11h-3zM16.6 6.5 7.4 17.5" stroke="var(--bg)" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg></a>
+        <a href="mailto:dev.hilado27@gmail.com" aria-label="Email"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3" fill="var(--sun)"/><path d="M3 7l9 6 9-6" stroke="#17131f" stroke-width="1.8" fill="none"/></svg></a>
+      </div>
+      <div class="pfoot"><span class="bars" aria-hidden="true"></span><span>Pangasinan, PH<br><b>ACCESS: ALL AREAS</b></span></div>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.divider{display:block;width:100%;height:clamp(30px,4vw,60px);margin-bottom:-1px;background:var(--bg)}
+footer{background:var(--night);color:#cfc8ea;padding:28px max(5vw,16px)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--sun)}
+.fb{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.egg{color:#8f87ad;font-size:13px}
+.conf{position:fixed;top:-20px;z-index:90;width:10px;height:16px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.fl{width:36px;height:36px;flex:none}
+.socials{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.so{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#1d1936;border:1.5px solid #2f2a52;transition:transform .2s,border-color .2s}
+.so:hover{transform:translateY(-3px);border-color:var(--sun)}
+.socials .btt{margin-left:8px}
+</style>
+<svg class="divider" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V30C180 0 360 0 540 24S900 60 1080 34 1320 6 1440 20V60z" fill="#120f22"/></svg>
+<footer><div class="wrap"><span class="fb" title="Psst: type paolo anywhere"><svg class="fl" viewBox="0 0 64 64" aria-hidden="true">  <defs><linearGradient id="phg3" x1="28" x2="50" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffc93c"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>  <rect x="2" y="2" width="60" height="60" rx="18" fill="#17131f"/>  <g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">    <path d="M13 48V20h7.5a7 7 0 0 1 0 14H13" stroke="#ffc93c"/>    <path d="M36 20v28M50 24v24" stroke="#ffffff"/>    <path d="M27.5 34H50" stroke="url(#phg3)"/>  </g>  <path d="M51 7l1.7 4 4 1.7-4 1.7-1.7 4-1.7-4-4-1.7 4-1.7z" fill="#7ff0ff"/></svg>© 2026 Paolo F. Hilado · Web and Mobile Developer <small class="egg">Psst, type “paolo” anywhere.</small></span><div class="socials"><a class="so" href="https://www.facebook.com/devhilado27" aria-label="Facebook"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1877f2"/><path d="M13.2 19v-6h2l.3-2.4h-2.3V9.2c0-.7.2-1.2 1.2-1.2h1.2V5.9a16 16 0 0 0-1.8-.1c-1.8 0-3 1.1-3 3.1v1.7H8.8V13h2v6z" fill="#fff"/></svg></a><a class="so" href="https://www.instagram.com/guiltyaspao_/" aria-label="Instagram"><svg width="22" height="22" viewBox="0 0 24 24"><defs><linearGradient id="igf" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".45" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igf)"/><rect x="6.5" y="6.5" width="11" height="11" rx="3.5" stroke="#fff" stroke-width="1.8" fill="none"/><circle cx="12" cy="12" r="2.6" stroke="#fff" stroke-width="1.8" fill="none"/><circle cx="16.4" cy="7.6" r="1" fill="#fff"/></svg></a><a class="so" href="https://x.com/Cataxtrophe27" aria-label="X"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#fff"/><path d="M7 6.5h3l7 11h-3zM16.6 6.5 7.4 17.5" stroke="#120f22" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg></a></div></div></footer>
+
+<script>
+{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const orb=document.querySelector('.orbit');
+  const pills=[['Flutter','#4fc3f7'],['Dart','#2bb5a5'],['Java','#f0883e'],['PHP','#8b93ff']];
+  orb.innerHTML=pills.map(([n,c],k)=>{const a=k*90+20;return `<b style="transform:rotate(${a}deg) translateY(calc(-1 * var(--R,200px)))"><span style="--a:${a}deg"><span class="pill" style="--c:${c}"><i></i>${n}</span></span></b>`}).join('');
+  const orbRO=new ResizeObserver(()=>orb.style.setProperty('--R',(orb.clientWidth/2)+'px'));orbRO.observe(orb);
+
+  const roles=['Programmer','Designer','Mobile Developer','Web Developer'];
+  const el=document.getElementById('type');
+  if(!reduce){
+    let r=0,i=roles[0].length,del=true;
+    const tick=()=>{
+      const w=roles[r];
+      if(del){i--; if(i<=0){del=false;r=(r+1)%roles.length}}
+      else{i++; if(i>=roles[r].length){del=true; el.textContent=roles[r]; return setTimeout(tick,2200)}}
+      el.textContent=roles[r].slice(0,Math.max(i,0));
+      setTimeout(tick,del?40:75);
+    };
+    setTimeout(tick,2400);
+  }
+
+  {
+    const out=document.getElementById('tout'),inp=document.getElementById('tcmd');
+    const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const C={
+      help:'<span class="t-ok">Commands:</span> whoami, skills, projects, motto, contact, socials, sudo hire paolo, clear',
+      whoami:'<span class="t-ok">Paolo F. Hilado</span>: programmer, designer, mobile and web developer from Pangasinan. IT student at Urdaneta City University, team InnovaTech.',
+      skills:'<span class="pr">mobile</span>  Flutter, Dart, Firebase<br><span class="pr">web</span>     PHP, MySQL, HTML and CSS<br><span class="pr">core</span>    Java, OOP, data structures<br><span class="pr">design</span>  Figma, Canva, UI/UX<br><span class="pr">tools</span>   Git, Vercel, Xendit',
+      projects:'<span class="t-ok">Sparki</span>: mobile lessons with a portable 3D hologram for Grade 1 to 6. <a href="#sparki">Scroll to it</a>',
+      motto:'<span class="pk">"Go beyond your limits."</span>',
+      contact:'Email: <a href="mailto:dev.hilado27@gmail.com">dev.hilado27@gmail.com</a>',
+      socials:'<a href="https://www.facebook.com/devhilado27">Facebook</a> · <a href="https://www.instagram.com/guiltyaspao_/">Instagram</a> · <a href="https://x.com/Cataxtrophe27">X</a>',
+      'sudo hire paolo':'<span class="dim">[sudo] checking skills... ok</span><br><span class="dim">checking attitude... ok</span><br><span class="t-ok">Access granted.</span> Great choice! Email <a href="mailto:dev.hilado27@gmail.com">dev.hilado27@gmail.com</a>'
+    };
+    const print=h=>{out.insertAdjacentHTML('beforeend',`<div>${h}</div>`);out.scrollTop=out.scrollHeight};
+    const run=c=>{c=c.trim().toLowerCase();if(!c)return;print(`<span class="pr">$</span> ${esc(c)}`);
+      if(c==='clear'){out.innerHTML='';return}
+      print(C[c]||`<span class="pk">command not found:</span> ${esc(c)}. Try <span class="pr">help</span>.`)};
+    document.getElementById('tform').addEventListener('submit',e=>{e.preventDefault();run(inp.value);inp.value=''});
+    document.querySelectorAll('.cmds button').forEach(b=>b.addEventListener('click',()=>{type(b.dataset.c)}));
+    let typing=false;
+    const type=c=>{if(typing)return;typing=true;inp.value='';let i=0;
+      if(reduce){run(c);typing=false;return}
+      const t=setInterval(()=>{inp.value=c.slice(0,++i);if(i>=c.length){clearInterval(t);setTimeout(()=>{run(c);inp.value='';typing=false},250)}},55)};
+    const tio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>type('whoami'),400);tio.disconnect()}}),{threshold:.5});
+    tio.observe(out);
+  }
+  {
+    const ddb=document.getElementById('ddb'),ddm=document.getElementById('ddm');
+    const setOpen=o=>{ddm.classList.toggle('open',o);ddb.setAttribute('aria-expanded',o)};
+    ddb.addEventListener('click',e=>{e.stopPropagation();setOpen(!ddm.classList.contains('open'))});
+    document.addEventListener('click',e=>{if(!ddm.contains(e.target))setOpen(false)});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
+    ddm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setOpen(false)));
+    const mail='dev.hilado27@gmail.com';
+    const copy=async(done)=>{try{await navigator.clipboard.writeText(mail);done(true)}catch(err){done(false)}};
+    const cb=document.getElementById('copy'),ct=document.getElementById('copyt');
+    cb.addEventListener('click',()=>copy(ok=>{ct.textContent=ok?'Copied!':'Select it below';cb.classList.toggle('done',ok);setTimeout(()=>{ct.textContent='Copy my email';cb.classList.remove('done')},2200)}));
+    const pass=document.getElementById('pass');
+    if(!reduce&&matchMedia('(hover:hover)').matches){
+      pass.addEventListener('mousemove',e=>{const b=pass.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;pass.style.transform=`perspective(800px) rotateY(${x*16}deg) rotateX(${-y*12}deg)`;pass.style.setProperty('--gx',(100-((x+.5)*100))+'%')});
+      pass.addEventListener('mouseleave',()=>{pass.style.transform='';pass.style.setProperty('--gx','100%')});
+    }
+  }
+  {
+    const ct=document.getElementById('clockt');
+    const tick=()=>{const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Manila'}));const h=d.getHours();
+      const t=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+      const st=h<6?'probably dreaming in code':h<9?'having coffee':h<12?'building something':h<14?'lunch break':h<18?'deep in a project':h<22?'polishing UI':'probably still coding';
+      ct.textContent=`${t} in Pangasinan · ${st}`};
+    tick();setInterval(tick,30000);
+
+    const board=document.getElementById('board');
+    board.querySelectorAll('.stk').forEach(st=>{
+      let sx,sy,ox,oy;
+      st.addEventListener('pointerdown',e=>{e.preventDefault();st.setPointerCapture(e.pointerId);st.classList.add('drag');const b=board.getBoundingClientRect(),r=st.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left-b.left;oy=r.top-b.top;st.style.left=ox+'px';st.style.top=oy+'px'});
+      st.addEventListener('pointermove',e=>{if(!st.classList.contains('drag'))return;const b=board.getBoundingClientRect();let x=ox+e.clientX-sx,y=oy+e.clientY-sy;x=Math.max(-10,Math.min(b.width-st.offsetWidth+10,x));y=Math.max(-10,Math.min(b.height-st.offsetHeight+10,y));st.style.left=x+'px';st.style.top=y+'px';st.style.rotate=((e.clientX-sx)*.08)+'deg'});
+      const end=()=>{st.classList.remove('drag');st.style.rotate=(Math.random()*16-8).toFixed(1)+'deg'};
+      st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end);
+    });
+
+    const tog=document.getElementById('htog'),mock=document.getElementById('mock'),tt=document.getElementById('htogt');
+    tog.addEventListener('click',()=>{const on=!mock.classList.contains('holo-on');mock.classList.toggle('holo-on',on);tog.setAttribute('aria-pressed',on);tt.textContent=on?'Back to app':'Try hologram mode'});
+
+    let buf='';const cols=['#5b3fd6','#ff7a59','#2bb5a5','#4fc3f7','#ffc93c'];
+    addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;buf=(buf+e.key.toLowerCase()).slice(-5);if(buf==='paolo'){buf='';
+      if(reduce)return;for(let i=0;i<120;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=cols[i%5];c.style.borderRadius=i%3?'2px':'50%';c.style.animationDuration=(1.6+Math.random()*1.8)+'s';c.style.animationDelay=(Math.random()*.4)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),4200)}}});
+  }
+  const slot=document.getElementById('slot');
+  {
+    const word=slot.textContent,pool='ABCDEFGHJKLMNPQRSTUVWXYZ7777$#@!?';
+    const N=18;
+    slot.innerHTML=[...word].map(c=>`<span class="cell" aria-hidden="true"><span class="sz">${c}</span><span class="reel"></span></span>`).join('');
+    const cells=[...slot.querySelectorAll('.cell')];
+    const spin=()=>{
+      cells.forEach((cell,i)=>{
+        const reel=cell.querySelector('.reel'),fin=word[i];
+        const cur=reel.lastElementChild?reel.lastElementChild.textContent:fin;
+        const seq=[cur];for(let k=0;k<N+i*4;k++){const r=pool[(Math.random()*pool.length)|0];seq.push(r)}seq.push(fin);
+        reel.innerHTML=seq.map(c=>`<b class="${c==='7'?'x7':''}">${c}</b>`).join('');
+        reel.style.transition='none';reel.style.transform='translateY(0)';void reel.offsetHeight;
+        if(reduce){reel.style.transform=`translateY(-${(seq.length-1)*1.08}em)`;return}
+        reel.style.transition=`transform ${1.1+i*.28}s cubic-bezier(.15,.85,.25,1.08)`;
+        reel.style.transform=`translateY(-${(seq.length-1)*1.08}em)`;
+      });
+    };
+    cells.forEach((cell,i)=>{const reel=cell.querySelector('.reel');reel.innerHTML=`<b>${word[i]}</b>`});
+    let timer=null;
+    const sio=new IntersectionObserver(es=>es.forEach(e=>{
+      if(e.isIntersecting&&!reduce){setTimeout(spin,500);timer=setInterval(spin,6500)}else{clearInterval(timer)}
+    }),{threshold:.5});
+    sio.observe(slot);
+    slot.addEventListener('mouseenter',()=>{if(!reduce)spin()});
+  }
+  document.querySelectorAll('#qt > span').forEach((w,k)=>w.style.animationDelay=(k*140)+'ms');
+  const qio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll(':scope > span').forEach(w=>{w.style.animation='none';void w.offsetWidth;w.style.animation=''});qio.unobserve(e.target)}})},{threshold:.4});
+  if(!reduce)qio.observe(document.getElementById('qt'));
+  const nm=document.getElementById('nm');
+  if(!reduce){const t=nm.textContent;nm.setAttribute('aria-label',t);let k=0;nm.innerHTML=t.split(' ').map(w=>`<b class="wd" aria-hidden="true">${[...w].map(c=>`<i style="animation-delay:${1050+(k++)*45}ms">${c}</i>`).join('')}</b>`).join(' ')}
+  const stage=document.querySelector('.stage');
+  if(!reduce&&matchMedia('(hover:hover)').matches){
+    stage.addEventListener('mousemove',e=>{const b=stage.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;
+      [['.me',10],['.code',-22],['.ok',-18],['.orbit',6]].forEach(([q,k])=>{stage.querySelector(q).style.translate=`${x*k}px ${y*k}px`})});
+    stage.addEventListener('mouseleave',()=>stage.querySelectorAll('.me,.code,.ok,.orbit').forEach(n=>n.style.translate=''));
+    const sb=document.querySelector('.stackband');
+    sb.addEventListener('mousemove',e=>{const b=sb.getBoundingClientRect();sb.style.setProperty('--mx',(e.clientX-b.left)+'px');sb.style.setProperty('--my',(e.clientY-b.top)+'px')});
+    document.querySelectorAll('.btn').forEach(bt=>{bt.addEventListener('mousemove',e=>{const b=bt.getBoundingClientRect();bt.style.translate=`${(e.clientX-b.left-b.width/2)*.18}px ${(e.clientY-b.top-b.height/2)*.3}px`});bt.addEventListener('mouseleave',()=>bt.style.translate='')});
+  }
+  const bub=document.querySelector('.bubble');if(!reduce){setTimeout(()=>bub.classList.add('on'),2600);setTimeout(()=>bub.classList.remove('on'),6500)}
+  const up=document.getElementById('up');
+  const links=[...document.querySelectorAll('nav ul > li > a[href^="#"]')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  const spy=()=>{up.classList.toggle('show',scrollY>600);let cur=-1;secs.forEach((sec,k)=>{if(sec&&sec.getBoundingClientRect().top<140)cur=k});const ct=document.getElementById('contact').getBoundingClientRect().top<140;if(ct)cur=-1;links.forEach((a,k)=>a.classList.toggle('on',k===cur));document.getElementById('ddb').classList.toggle('on',ct)};
+  addEventListener('scroll',spy,{passive:true});spy();
+  if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+    const cv=document.getElementById('trail'),cx=cv.getContext('2d'),cur=document.getElementById('cur');
+    const cols=['#5b3fd6','#ff7a59','#2bb5a5','#4fc3f7','#ffc93c'];
+    let P=[],mx=-99,my=-99,rx=-99,ry=-99,last=0,dpr=1,running=false;
+    const size=()=>{dpr=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr};
+    size();addEventListener('resize',size);
+    const star=(x,y,r,a)=>{cx.beginPath();for(let i=0;i<10;i++){const rr=i%2?r*.45:r,an=a+i*Math.PI/5;cx.lineTo(x+Math.cos(an)*rr,y+Math.sin(an)*rr)}cx.closePath()};
+    const loop=()=>{
+      cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,innerWidth,innerHeight);
+      rx+=(mx-rx)*.2;ry+=(my-ry)*.2;cur.style.transform=`translate(${rx}px,${ry}px)`;
+      P=P.filter(p=>p.l>0);
+      for(let k=1;k<P.length;k++){const a=P[k-1],b=P[k];if(!a.line||!b.line)continue;cx.strokeStyle=`rgba(91,63,214,${Math.min(a.l,b.l)*.35})`;cx.lineWidth=Math.max(.1,b.l*6);cx.lineCap='round';cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}
+      for(const p of P){p.l-=p.d;p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.a+=p.va;if(p.line)continue;cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.c;
+        if(p.s){star(p.x,p.y,Math.max(.1,p.r*p.l)+1,p.a);cx.fill();cx.strokeStyle='rgba(23,19,31,.5)';cx.lineWidth=1;cx.stroke()}else{cx.beginPath();cx.arc(p.x,p.y,Math.max(.1,p.r*p.l),0,7);cx.fill()}
+        cx.globalAlpha=1}
+      if(P.length||Math.abs(mx-rx)>.5||Math.abs(my-ry)>.5)requestAnimationFrame(loop);else running=false;
+    };
+    const kick=()=>{if(!running){running=true;requestAnimationFrame(loop)}};
+    addEventListener('mousemove',e=>{
+      mx=e.clientX;my=e.clientY;cur.style.opacity=1;
+      const now=performance.now();
+      P.push({x:mx,y:my,vx:0,vy:0,g:0,l:1,d:.035,line:1,a:0,va:0});
+      if(now-last>16){last=now;for(let q=0;q<2;q++){const c=cols[(Math.random()*cols.length)|0];
+        P.push({x:mx,y:my,vx:(Math.random()-.5)*2.4,vy:(Math.random()-.5)*2.4-.6,g:.06,l:1,d:.022+Math.random()*.02,r:4+Math.random()*6,c,s:Math.random()<.45,a:Math.random()*6,va:(Math.random()-.5)*.2})}}
+      if(P.length>260)P.splice(0,P.length-260);
+      kick();
+    },{passive:true});
+    addEventListener('mousedown',e=>{for(let i=0;i<18;i++){const an=i/18*Math.PI*2,v=2+Math.random()*3;P.push({x:e.clientX,y:e.clientY,vx:Math.cos(an)*v,vy:Math.sin(an)*v,g:.05,l:1,d:.025,r:4+Math.random()*4,c:cols[i%cols.length],s:i%2==0,a:an,va:.15})}kick()});
+    document.addEventListener('mouseleave',()=>{cur.style.opacity=0});
+    document.querySelectorAll('a,button,.tech,.sv').forEach(n=>{n.addEventListener('mouseenter',()=>cur.classList.add('big'));n.addEventListener('mouseleave',()=>cur.classList.remove('big'))});
+  }
+  document.querySelectorAll('.mk').forEach(m=>{m.insertAdjacentHTML('beforeend','<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 50 4, 90 18, 130 8 S 180 6, 196 10"/></svg>')});
+  if(reduce||!('IntersectionObserver' in window))document.querySelectorAll('.mk').forEach(m=>m.classList.add('on'));
+  else{const mio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');mio.unobserve(e.target)}}),{threshold:.8});document.querySelectorAll('.mk').forEach(m=>mio.observe(m))}
+  const bar=document.getElementById('bar');
+  const onScroll=()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  if(!reduce&&'IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('pop');io.unobserve(e.target)}})},{threshold:.15});
+    document.querySelectorAll('.rv').forEach((n,k)=>{n.style.animationDelay=(k%4)*80+'ms';io.observe(n)});
+    const co=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const n=e.target,end=+n.dataset.count;let v=0;const st=performance.now();const step=t=>{v=Math.min(end,Math.round(end*Math.min(1,(t-st)/1200)));n.textContent=v;if(v<end)requestAnimationFrame(step)};requestAnimationFrame(step);co.unobserve(n)})},{threshold:.6});
+    document.querySelectorAll('[data-count]').forEach(n=>co.observe(n));
+  }
+
+  if(!reduce&&matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.tech').forEach(c=>{
+      c.addEventListener('mousemove',e=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`});
+      c.addEventListener('mouseleave',()=>{c.style.transform=''});
+    });
+  }
+
+}
+</script>
+</body>
+</html>
